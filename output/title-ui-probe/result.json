@@ -1,0 +1,10 @@
+{
+  "instructionsOpen": true,
+  "closedByEscape": true,
+  "closedByX": true,
+  "modeAfterStart": "playing",
+  "uiAfterStart": {
+    "titleVisible": false,
+    "instructionsOpen": false
+  }
+}

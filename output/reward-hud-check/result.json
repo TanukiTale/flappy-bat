@@ -1,0 +1,148 @@
+{
+  "modeAfterStart": "playing",
+  "states": {
+    "score1": {
+      "coordinateSystem": "origin top-left, +x right, +y down",
+      "mode": "playing",
+      "score": 1,
+      "bestScore": 0,
+      "bat": {
+        "x": 148.8,
+        "y": 252.85,
+        "vy": -50.19,
+        "rotation": -0.081,
+        "hitbox": {
+          "x": 123.39000000000001,
+          "y": 235.37154559999993,
+          "w": 50.82,
+          "h": 34.96
+        }
+      },
+      "obstacles": [],
+      "wind": {
+        "leafCount": 0,
+        "gustActive": false
+      },
+      "difficulty": {
+        "obstaclesSpawned": 0,
+        "currentGapSize": 184
+      },
+      "ui": {
+        "titleVisible": false,
+        "instructionsOpen": false,
+        "coinsVisible": true,
+        "coinCount": 1,
+        "heartVisible": false
+      }
+    },
+    "score9": {
+      "coordinateSystem": "origin top-left, +x right, +y down",
+      "mode": "playing",
+      "score": 9,
+      "bestScore": 0,
+      "bat": {
+        "x": 148.8,
+        "y": 252.85,
+        "vy": -50.19,
+        "rotation": -0.081,
+        "hitbox": {
+          "x": 123.39000000000001,
+          "y": 235.37154559999993,
+          "w": 50.82,
+          "h": 34.96
+        }
+      },
+      "obstacles": [],
+      "wind": {
+        "leafCount": 0,
+        "gustActive": false
+      },
+      "difficulty": {
+        "obstaclesSpawned": 0,
+        "currentGapSize": 184
+      },
+      "ui": {
+        "titleVisible": false,
+        "instructionsOpen": false,
+        "coinsVisible": true,
+        "coinCount": 9,
+        "heartVisible": false
+      }
+    },
+    "score10": {
+      "coordinateSystem": "origin top-left, +x right, +y down",
+      "mode": "playing",
+      "score": 10,
+      "bestScore": 0,
+      "bat": {
+        "x": 148.8,
+        "y": 253.53,
+        "vy": 56.77,
+        "rotation": 0.092,
+        "hitbox": {
+          "x": 123.39000000000001,
+          "y": 236.04921139999993,
+          "w": 50.82,
+          "h": 34.96
+        }
+      },
+      "obstacles": [],
+      "wind": {
+        "leafCount": 0,
+        "gustActive": false
+      },
+      "difficulty": {
+        "obstaclesSpawned": 0,
+        "currentGapSize": 184
+      },
+      "ui": {
+        "titleVisible": false,
+        "instructionsOpen": false,
+        "coinsVisible": false,
+        "coinCount": 0,
+        "heartVisible": true
+      }
+    },
+    "score12": {
+      "coordinateSystem": "origin top-left, +x right, +y down",
+      "mode": "playing",
+      "score": 12,
+      "bestScore": 0,
+      "bat": {
+        "x": 148.8,
+        "y": 259.89,
+        "vy": 148.73,
+        "rotation": 0.24,
+        "hitbox": {
+          "x": 123.39000000000001,
+          "y": 242.41195319999994,
+          "w": 50.82,
+          "h": 34.96
+        }
+      },
+      "obstacles": [],
+      "wind": {
+        "leafCount": 0,
+        "gustActive": false
+      },
+      "difficulty": {
+        "obstaclesSpawned": 0,
+        "currentGapSize": 184
+      },
+      "ui": {
+        "titleVisible": false,
+        "instructionsOpen": false,
+        "coinsVisible": false,
+        "coinCount": 0,
+        "heartVisible": true
+      }
+    }
+  },
+  "powerupEvents": [
+    {
+      "src": "http://127.0.0.1:8000/assets/sfx/powerup.wav",
+      "loop": false,
+      "time": 407.6
+    }
+  ]
+}

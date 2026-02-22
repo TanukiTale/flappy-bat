@@ -1,0 +1,56 @@
+[
+  {
+    "label": "title",
+    "mode": "title",
+    "gameplayTrackCount": 0,
+    "gameplayLoop": null
+  },
+  {
+    "label": "started",
+    "mode": "playing",
+    "gameplayTrackCount": 2,
+    "gameplayLoop": {
+      "src": "http://127.0.0.1:8000/assets/sfx/gameplay_loop.mp3",
+      "paused": false,
+      "currentTime": 0.287,
+      "loop": true,
+      "volume": 0.26
+    }
+  },
+  {
+    "label": "after_collision_wait",
+    "mode": "gameover",
+    "gameplayTrackCount": 2,
+    "gameplayLoop": {
+      "src": "http://127.0.0.1:8000/assets/sfx/gameplay_loop.mp3",
+      "paused": false,
+      "currentTime": 1.99,
+      "loop": true,
+      "volume": 0.26
+    }
+  },
+  {
+    "label": "after_restart",
+    "mode": "ready",
+    "gameplayTrackCount": 2,
+    "gameplayLoop": {
+      "src": "http://127.0.0.1:8000/assets/sfx/gameplay_loop.mp3",
+      "paused": false,
+      "currentTime": 2.293,
+      "loop": true,
+      "volume": 0.26
+    }
+  },
+  {
+    "label": "after_restart_start",
+    "mode": "playing",
+    "gameplayTrackCount": 2,
+    "gameplayLoop": {
+      "src": "http://127.0.0.1:8000/assets/sfx/gameplay_loop.mp3",
+      "paused": false,
+      "currentTime": 2.796,
+      "loop": true,
+      "volume": 0.26
+    }
+  }
+]

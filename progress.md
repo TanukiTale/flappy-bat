@@ -1,0 +1,384 @@
+Original prompt: Build a Flappy Bird-style browser game called "Flappy Bat" using HTML5 Canvas + vanilla JavaScript (no frameworks), with cozy autumn evening vibe, GitHub Pages-safe relative paths, and graceful placeholders for missing assets/audio.
+
+## 2026-02-22
+- Read and applied the `develop-web-game` skill instructions.
+- Replaced Vite/React entrypoint with a static HTML + Canvas entrypoint.
+- Implemented requested module structure (`src/game.js`, entities, utils, assets loader, audio manager).
+- Added placeholders so the game runs before user-provided PNG/WAV files exist.
+- Verified syntax with `node --check` for all new JS modules.
+- Ran Playwright sanity checks via local `python3 -m http.server 5173`:
+  - `output/flappy-bat-check/` confirmed game boot, update loop, collisions, and screenshot generation.
+  - `output/flappy-bat-check-restart/` confirmed restart transition back to `ready` state (tested via Enter path in automation).
+- Known expected warning during empty-assets runs: browser console shows 404s for missing image/audio files until user adds assets.
+- Imported user-provided bat sprites from Downloads into assets/sprites:
+  - bat_up.png
+  - bat_mid.png
+  - bat_down.png
+- Verified runtime from Flappy Bat directory and confirmed bat sprite rendering in screenshot output (`output/bat-sprite-check/shot-0.png`).
+- Added PWA support:
+  - New `manifest.webmanifest`
+  - New `service-worker.js` (core precache + runtime cache)
+  - Added icon files in `assets/icons/` (192, 512, maskable-512)
+  - Registered service worker in `src/game.js`
+  - Updated `index.html` metadata and `README.md` PWA instructions
+- Verification:
+  - `node --check` passed for all JS files including `service-worker.js`
+  - Served and fetched manifest/service worker/icons successfully on localhost
+  - Playwright smoke run still renders gameplay (`output/pwa-smoke/shot-0.png`)
+  - Service worker registration probe returned: `{\"supported\":true,\"hasRegistration\":true,\"scope\":\"http://127.0.0.1:5173/\"}`
+- Integrated user obstacle artwork:
+  - `assets/obstacles/barn_roof.png` from `~/Downloads/Tower Bottom Obstacle.png`
+  - `assets/obstacles/spider.png` from `~/Downloads/Spider Top Obstacle.png`
+- Verified obstacle sprite rendering in gameplay capture:
+  - `output/obstacle-asset-check-2/shot-0.png`
+- Added random wind gust leaf particles in `src/entities/Background.js`:
+  - Leaves spawn in bursts from right to left with randomized speed, spin, wobble, and fall-color palette.
+  - Leaf rendering runs over background for both fallback sky and image-based sky.
+  - Added safeguards (`maxLeaves`) and offscreen cleanup.
+- Added wind telemetry to `render_game_to_text` in `src/game.js`:
+  - `wind.leafCount`
+  - `wind.gustActive`
+- Verification:
+  - Syntax checks passed for `src/entities/Background.js` and `src/game.js`.
+  - Playwright run `output/leaves-gust-check/shot-0.png` shows multiple gusting leaves on screen.
+  - State output reports active particles (`leafCount`: 14 during capture).
+- Added non-animated title-screen flow using user art at `assets/backgrounds/title_screen.png`.
+- Added title menu controls:
+  - `Start Game`
+  - `Instructions`
+- Added parchment-style instructions modal with close controls:
+  - close on `Esc`
+  - close on `X` button
+- Added `title` mode to state machine and UI toggles in `src/game.js`.
+- Added UI telemetry to `render_game_to_text` for title/instructions state.
+- Verification:
+  - `node --check` passed for `src/game.js` and `service-worker.js`
+  - Direct browser UI probe confirmed:
+    - instructions open works
+    - close by Esc works
+    - close by X works
+    - Start Game transitions to `playing`
+  - Probe artifacts saved in `output/title-ui-probe/`
+- Added adaptive gap difficulty in `src/game.js`:
+  - Early game uses wider gap: `initialGapSize = 184`.
+  - After `easyPairs = 5`, gap transitions over `gapTransitionPairs = 8` toward `lateGapSize = 146`.
+  - Added state telemetry: `difficulty.obstaclesSpawned` and `difficulty.currentGapSize` in `render_game_to_text`.
+- Verification:
+  - `node --check src/game.js` passed.
+- Added rendering-performance optimization for mobile responsiveness:
+  - In `src/utils/helpers.js`, capped canvas DPR to `2` on coarse-pointer devices (`2.5` otherwise).
+  - Goal is steadier FPS on phones and lower tap-to-visual-response latency.
+  - Smoke run confirms runtime and early gap value in state output (`currentGapSize: 184` at early spawn).
+- Updated post-crash ground behavior:
+  - Bat now freezes animation once grounded after game over.
+  - Added optional grounded crash sprite key `bat_crash` mapped to `assets/sprites/bat_crash.png`.
+  - Grounded pose is now upright (`rotation = 0`) instead of angled.
+  - If `bat_crash.png` is missing, fallback remains the static wings-down frame.
+- Verification:
+  - `node --check` passed for `src/entities/Bat.js`, `src/assets.js`, and `src/game.js`.
+  - Automated browser visual run could not be completed in sandbox without unrestricted launch permissions (escalation was declined).
+- Integrated user-provided crash pose art:
+  - Copied `~/Downloads/Bat Crash Pose.png` to `assets/sprites/bat_crash.png`.
+  - Added manifest key `bat_crash` in `src/assets.js`.
+- Refined grounded crash behavior:
+  - `Bat` now tracks a grounded state and stops frame cycling when grounded.
+  - Grounded pose is forced upright (`rotation = 0`).
+  - `Bat.draw()` prefers `bat_crash` while grounded and falls back to static `bat_down` if missing.
+- Verification:
+  - Browser automation run captured gameover with grounded crash sprite (`/tmp/flappy-grounded-check/shot-0.png`).
+  - Runtime state confirmed landed values in gameover: `y: 561`, `vy: 0`, `rotation: 0`.
+- Improved mobile tap responsiveness:
+  - Input now listens on `canvas` `pointerdown` with `{ passive: false }` and `preventDefault()` to reduce touch latency.
+  - Added touch fallback (`touchstart`) for non-PointerEvent browsers.
+  - Added `touch-action: none` on `#game-canvas` to disable gesture delays.
+  - Added `touch-action: manipulation` on buttons and disabled overscroll bounce on the page.
+- Verification:
+  - `node --check src/game.js` passed.
+- Updated fullscreen layout behavior:
+  - Fullscreen stage now applies on mobile-like devices only (coarse pointer / touch UA).
+  - Desktop/laptop now keeps the framed, non-fullscreen canvas layout.
+- Verification:
+  - `node --check src/game.js` passed after fullscreen condition update.
+- Updated laptop title-art scaling:
+  - Added desktop-specific (`pointer: fine`) title image rule to fit by height instead of viewport cover/stretch behavior.
+  - Image now preserves aspect ratio and centers horizontally while fitting full vertical screen height.
+- Updated desktop gameplay canvas sizing:
+  - In `src/utils/helpers.js`, desktop (`pointer: fine`) now uses much smaller vertical padding (`28px`) during resize.
+  - Result: game canvas fits most of the screen height on laptop/desktop while preserving aspect ratio.
+- Asset tuning:
+  - Resized `assets/sprites/bat_crash.png` down by ~15% (from `1023x958` to `870x814`) to better fit grounded pose scale.
+- Collision tuning for lower obstacle:
+  - Replaced single full-rectangle bottom obstacle collision with two parts:
+    - triangle steeple cap
+    - rectangular tower body below cap
+  - Added `intersectsAABBTriangle` utility in `src/utils/collision.js`.
+  - Updated `checkCollision()` in `src/game.js` to test bat hitbox against:
+    - top obstacle rectangle
+    - bottom body rectangle
+    - bottom cap triangle
+  - Updated debug collision rendering to draw the bottom triangle cap hitbox.
+- Verification:
+  - `node --check` passed for `src/entities/ObstaclePair.js`, `src/utils/collision.js`, and `src/game.js`.
+- Added visual collision guides:
+  - Added always-on light red obstacle hitbox outlines in `src/game.js` for:
+    - top obstacle rectangle
+    - bottom obstacle body rectangle
+    - bottom steeple-cap triangle
+  - Kept `DEBUG` overlay focused on bat hitbox only to avoid duplicate obstacle outlines.
+- Verification:
+  - `node --check src/game.js` passed.
+- Title-menu reliability fix:
+  - Added shared handlers for title links and bound both `pointerdown` (passive false) and `click` to:
+    - `Start Game`
+    - `Instructions`
+  - This improves cross-device activation reliability (touch + mouse) and immediate response.
+- Verification:
+  - `node --check src/game.js` passed.
+  - Browser probe confirmed:
+    - instructions opens
+    - instructions closes
+    - start link transitions mode to `ready`
+- Cache-busting update for cross-device consistency:
+  - Bumped service worker cache name from `flappy-bat-v1` to `flappy-bat-v2`.
+  - Added `assets/sprites/bat_crash.png` to `CORE_ASSETS` precache list.
+- Verification:
+  - `node --check service-worker.js` passed.
+- Obstacle hitbox width tuning:
+  - Narrowed obstacle collision width with horizontal inset in `src/entities/ObstaclePair.js`.
+  - Applied to:
+    - top rectangle hitbox
+    - bottom body rectangle hitbox
+    - bottom steeple triangle cap base
+  - This keeps the collision column closer to visible obstacle mass rather than full sprite width.
+- Verification:
+  - `node --check src/entities/ObstaclePair.js` passed.
+- Title background music loop:
+  - Added `title` key to audio manifest (`assets/sfx/title_loop.mp3`) in `src/assets.js`.
+  - Extended `AudioManager` with loop controls:
+    - `playLoop(key, volume?)`
+    - `stopLoop(key)`
+  - Wired state-driven title music in `src/game.js`:
+    - play loop during `title` mode
+    - stop loop when leaving title
+  - Added first-interaction audio unlock listeners at boot so browser autoplay policies are handled gracefully.
+  - Copied user MP3 from `~/Downloads/Cozy October Breeze.mp3` to `assets/sfx/title_loop.mp3`.
+  - Added title loop file to service worker precache list.
+  - Bumped service worker cache name to `flappy-bat-v3` for reliable cache refresh on this media update.
+- Verification:
+  - `node --check` passed for `src/audio.js`, `src/game.js`, `src/assets.js`, and `service-worker.js`.
+  - Local server probe confirmed `assets/sfx/title_loop.mp3` responds `200 OK`.
+- Flap sound integration:
+  - Copied user-provided `/Users/monalarge/Downloads/bat_flap_soft.wav` to `assets/sfx/flap.wav`.
+  - Existing flap trigger path already mapped in `src/assets.js` (`flap: assets/sfx/flap.wav`), so no game logic change required.
+  - Added `assets/sfx/flap.wav` to service-worker precache.
+  - Bumped service worker cache name to `flappy-bat-v4` to ensure updated audio cache rollout.
+- Verification:
+  - Local file check: valid WAV PCM mono 44.1kHz.
+  - Local server probe confirmed `assets/sfx/flap.wav` responds `200 OK`.
+  - `node --check service-worker.js` passed.
+- Visual polish:
+  - Disabled always-on obstacle hitbox overlay by setting `SHOW_OBSTACLE_HITBOXES = false` in `src/game.js`.
+  - Lightened title-screen presentation by reducing dark vignette/overlay opacity in `style.css`.
+  - Bumped service worker cache to `flappy-bat-v5` to push updated title-screen CSS.
+- Title link UI refinement:
+  - Converted title controls from `<button>` to plain text `<a>` links (`Start Game`, `Instructions`) in `index.html`.
+  - Updated title-link styling to pure white text and increased spacing (`gap`) between the two links.
+  - Updated `src/game.js` DOM type guards for anchor elements.
+- Verification:
+  - `node --check src/game.js` passed.
+  - Browser probe confirmed both links still work (`instructionsOpen: true`, start click transitions out of title).
+- Cache refresh:
+  - Bumped service worker cache name to `flappy-bat-v10` to ensure laptop/mobile pick up the latest title-link styling.
+- Audio mix tweak:
+  - Increased collision/hit SFX gain only by raising `hitVolumeScale` to `2.25` in `src/audio.js`.
+  - Other audio levels unchanged (`musicVolume`, flap, score).
+  - Bumped service worker cache to `flappy-bat-v12` so updated audio logic is loaded immediately.
+- Verification:
+  - `node --check src/audio.js` passed.
+  - `node --check service-worker.js` passed.
+- Title screen simplification + brightness tune:
+  - Removed title menu buttons (`Start Game`, `Instructions`) from `index.html`.
+  - Added plain white overlay copy on the title screen:
+    - `Flappy Bat`
+    - `Press Space, Enter, click, or tap to start`
+  - Brightened title art slightly in `style.css` with:
+    - `filter: brightness(1.08) saturate(1.04)` on `.title-image`.
+  - Replaced menu-button title input flow in `src/game.js`:
+    - Title starts via `Space`/`Enter` key or pointer/touch on the title screen.
+    - Starting from title now immediately transitions to `playing` and applies an initial flap.
+    - Kept optional instructions modal access on title with `I` key.
+- Verification:
+  - `node --check src/game.js` passed.
+  - `node --check service-worker.js` passed.
+  - Playwright client checks:
+    - `output/title-overlay-check/title/` confirms title mode state payload (`mode: "title"`, `titleVisible: true`).
+    - `output/title-overlay-check/start/` confirms start transition (`mode: "playing"`, `titleVisible: false`).
+  - Full-page visual screenshots:
+    - `output/title-overlay-check/page-title.png` shows brightened title art and white text overlay with no button boxes.
+    - `output/title-overlay-check/page-after-start.png` shows successful transition into gameplay.
+- Score SFX retune (user request: softer, more tinkly):
+  - Regenerated `assets/sfx/score.wav` as a shorter high-register bell cue (~0.68s).
+  - Reduced peak loudness and low-frequency weight for a subtler point-confirmation sound.
+  - File format remains game-compatible PCM WAV (16-bit mono, 44.1kHz).
+- Verification:
+  - Confirmed waveform metadata: `29988` frames, `0.68s`, mono `44100Hz`.
+  - Browser-based playback probe could not be rerun in sandbox without elevated browser/network permissions in this step.
+- Gameplay music loop integration (`Hearthfire Revel.mp3`):
+  - Copied `/Users/monalarge/Downloads/Hearthfire Revel.mp3` to `assets/sfx/gameplay_loop.mp3`.
+  - Added `gameplay` audio key in `src/assets.js`:
+    - `gameplay: "assets/sfx/gameplay_loop.mp3"`
+  - Updated `src/game.js` state-driven loop behavior:
+    - `title` mode: play `title` loop, stop `gameplay` loop.
+    - non-title modes (`ready`, `playing`, `gameover`): stop `title` loop, play `gameplay` loop.
+  - Updated service worker precache in `service-worker.js`:
+    - added `./assets/sfx/gameplay_loop.mp3`
+    - bumped cache name to `flappy-bat-v8` to force fresh audio-cache rollout
+- Verification:
+  - `node --check` passed for:
+    - `src/game.js`
+    - `src/audio.js`
+    - `service-worker.js`
+  - Playwright client run (`output/gameplay-loop-check/`, `output/gameplay-loop-check-2/`) executed gameplay flows and captured updated runtime state/screenshots.
+  - Instrumented audio continuity probe (`output/gameplay-loop-check-audio/audio-flow.json`) confirmed gameplay loop behavior:
+    - `started` (`mode: playing`): gameplay loop present, `paused: false`, `currentTime: 0.287`
+    - `after_collision_wait` (`mode: gameover`): still `paused: false`, `currentTime: 1.99`
+    - `after_restart` (`mode: ready`): still `paused: false`, `currentTime: 2.293`
+    - `after_restart_start` (`mode: playing`): still `paused: false`, `currentTime: 2.796`
+  - This confirms the gameplay track continues through collision and restart without resetting.
+- Collision SFX addition (user request: soft pop on obstacle/ground hit):
+  - Created `assets/sfx/hit.wav` with a short, soft pop envelope and gentle tonal/noise blend.
+  - Format: PCM WAV, 16-bit mono, 44.1kHz, duration ~0.22s.
+  - Uses existing collision hook (`audio.playHit()` in game-over path), so no gameplay logic changes were required.
+- PWA cache update for new SFX assets:
+  - Updated `service-worker.js` cache name from `flappy-bat-v6` to `flappy-bat-v7`.
+  - Added `./assets/sfx/score.wav` and `./assets/sfx/hit.wav` to `CORE_ASSETS` precache list.
+- Verification:
+  - `file assets/sfx/hit.wav` confirms valid WAV (16-bit mono, 44.1kHz).
+  - Waveform stats: `9702` frames (`0.22s`), peak `11796`, RMS `2881.75`.
+  - `node --check service-worker.js` passed.
+- Collision SFX loudness adjustment:
+  - Updated `AudioManager.play()` in `src/audio.js` to accept an optional `volumeScale` multiplier.
+  - Increased collision playback gain by changing `playHit()` to `this.play("hit", 1.7)`.
+  - This raises hit loudness relative to other SFX without altering flap/score levels.
+- Verification:
+  - `node --check src/audio.js` passed.
+  - Playwright probe ran and loaded `assets/sfx/hit.wav` successfully (`200` in `/tmp/flappy_hit_probe_server.log`).
+- Score rewards HUD + powerup SFX:
+  - Added coin/heart reward drawing to `src/game.js`:
+    - Left side: small 3D shaded coin stack (top-to-bottom).
+    - Right side: small 3D pink hearts.
+  - Added `awardScorePoint()` handling so points now trigger:
+    - normal score SFX every point.
+    - powerup SFX whenever score crosses a 10-point boundary.
+  - Added `powerup` audio asset key in `src/assets.js` and playback method `playPowerup()` in `src/audio.js`.
+  - Created new sound file `assets/sfx/powerup.wav` (PCM WAV, 16-bit mono, 44.1kHz, ~0.62s).
+  - Updated service worker cache manifest in `service-worker.js`:
+    - added `./assets/sfx/powerup.wav`
+    - cache version is now `flappy-bat-v11` in the current workspace.
+  - Added `setDebugScore()` helper behind `?debug=1` in `src/game.js` for deterministic visual/audio validation.
+- Reward-cycle update (user clarification):
+  - Coins now reset every 10 points and continue counting for additional points.
+  - Hearts now accumulate: +1 heart at 10, +1 at 20, +1 at 30, etc.
+  - Coins and hearts can display together between thresholds (for example score 19 shows 1 heart + 9 coins).
+- Verification:
+  - `node --check` passed for:
+    - `src/game.js`
+    - `src/audio.js`
+    - `src/assets.js`
+    - `service-worker.js`
+  - Playwright client smoke runs:
+    - `output/reward-hud-smoke-2/`
+    - `output/reward-hud-smoke-3/`
+  - Instrumented reward-cycle probe:
+    - `output/reward-hud-check-2/result.json`
+    - Confirmed UI state transitions:
+      - score 9: `coinCount=9`, `heartCount=0`
+      - score 10: `coinCount=0`, `heartCount=1`
+      - score 12: `coinCount=2`, `heartCount=1`
+      - score 19: `coinCount=9`, `heartCount=1`
+      - score 20: `coinCount=0`, `heartCount=2`
+      - score 21: `coinCount=1`, `heartCount=2`
+    - Confirmed powerup sound events at each 10-point threshold (10 and 20).
+  - Visual artifacts:
+    - `output/reward-hud-check-2/score-9.png`
+    - `output/reward-hud-check-2/score-10.png`
+    - `output/reward-hud-check-2/score-19.png`
+    - `output/reward-hud-check-2/score-20.png`
+- Heart extra-life behavior (collision immunity with depletion):
+  - Updated `src/game.js` so hearts now function as actual lives:
+    - When a collision occurs in `playing` mode and at least one heart is active:
+      - collision is absorbed (no game over),
+      - one heart is depleted,
+      - short immunity window starts (`collisionImmunityMs`),
+      - bat gets a recovery flap impulse to continue flying.
+    - Normal game-over collision only occurs once active hearts are depleted.
+  - Added state tracking:
+    - `state.heartsUsed`
+    - `state.collisionImmunityMs`
+  - Reward HUD now displays active hearts (`earned - used`) while coin progress remains `score % 10`.
+  - Extended telemetry in `render_game_to_text` UI payload:
+    - `heartCount`
+    - `heartsUsed`
+    - `collisionImmunityMs`
+  - Debug helper `setDebugScore()` now keeps heart/life debug state consistent for deterministic probes.
+- Verification:
+  - `node --check src/game.js` passed.
+  - Playwright smoke run: `output/heart-life-smoke/`
+  - One-heart depletion probe: `output/heart-life-check/result.json`
+    - Start at score 10 (`heartCount: 1`, `heartsUsed: 0`, mode `playing`)
+    - First collision absorbed (`heartsUsed: 1`, mode still `playing`, immunity active)
+    - Later collision after depletion transitions to normal `gameover`
+  - Two-heart depletion probe: `output/heart-life-check-20/result.json`
+    - Collision milestones recorded:
+      - `heartsUsed: 1`, mode `playing`, `heartCount: 1`
+      - `heartsUsed: 2`, mode `playing`, `heartCount: 0`
+    - Final state reaches `gameover` only after hearts are fully depleted.
+- Restored title-start behavior:
+  - Starting from title now enters `playing` immediately (with initial flap), without any pre-start delay state.
+  - Removed temporary start-delay telemetry fields from `render_game_to_text` and cleaned related output artifacts.
+- Verification:
+  - `node --check src/game.js` passed.
+  - Playwright check: `output/title-start-immediate-check/state-0.json` shows `mode: "playing"` right after title start.
+- Adjusted power-mode background loop loudness:
+  - Added `POWER_MODE_MUSIC_VOLUME = 0.38` in `src/game.js`.
+  - `updateUi()` now calls `audio.playLoop("power_mode", POWER_MODE_MUSIC_VOLUME)` when hearts are active.
+- Verification:
+  - `node --check src/game.js` passed.
+- Power-mode sprite scale adjustment (user request):
+  - Updated `src/entities/Bat.js` so power-mode bat frames render at `1.2x` size (`+20%`) via `powerModeDrawScale`.
+  - Applies to all three armor/power frames:
+    - `bat_armor_up`
+    - `bat_armor_mid`
+    - `bat_armor_down`
+  - Normal bat sprite size and collision hitbox dimensions remain unchanged.
+- Verification:
+  - `node --check src/entities/Bat.js` passed.
+  - `node --check src/game.js` passed.
+  - Visual probe in power mode (`score: 10`, `powerModeActive: true`) captured:
+    - `output/power-sprite-scale-check/power-mode/shot-power.png`
+    - `output/power-sprite-scale-check/power-mode/state-power.json`
+- Title screen animation architecture switch (user report: CSS overlay route not visibly animating in practice):
+  - Replaced decorative title DOM-span/CSS-keyframe stack with a dedicated title effects canvas layer:
+    - Added `#title-fx-canvas` inside `.title-scene` in `index.html`.
+    - Updated `style.css` so `title-fx-canvas` sits above title art and below menu links.
+  - Implemented deterministic title FX update/render path in `src/game.js`:
+    - New title FX state + resize handling (`resizeTitleFxCanvas`).
+    - Particle-style fireflies (flicker + drift).
+    - Blowing leaves (spawn/update/draw).
+    - Lantern fire flicker/glow pulse.
+    - Bat blink overlay (timed eyelid animation).
+    - Foreground mouse runner drawn directly on the title FX canvas.
+  - Wired title FX into the main loop and test hooks:
+    - `updateTitleEffects(dt)` called from `update(dt)`.
+    - `drawTitleEffects()` called on frame render, resize, boot render, and `window.advanceTime`.
+    - Added `titleFx` telemetry in `render_game_to_text` (`leafCount`, `fireflyCount`, `blinkActive`).
+- Cache refresh for clients with existing service worker:
+  - Bumped `service-worker.js` cache name from `flappy-bat-v13` to `flappy-bat-v14` so updated title assets/styles/scripts are picked up.
+- Verification (full-page browser capture):
+  - `output/title-ambient-seq-check/title-0.png` through `title-3.png` show visible title motion (fireflies, leaves, lantern flicker, blink, mouse run).
+  - `output/title-ambient-page-check/page-title-0.png` and `page-title-1.png` confirm title effects are active while title links remain usable.
+  - `output/title-ambient-page-check/page-after-start.png` confirms start transition to gameplay still works.
+  - State checks:
+    - `output/title-ambient-page-check/state-title.json` => `mode: "title"`, title FX counts present.
+    - `output/title-ambient-page-check/state-after-start.json` => `mode: "playing"`, title hidden.
+  - Console errors file contains one expected pre-existing 404 for missing optional `assets/backgrounds/sky_loop.png`.

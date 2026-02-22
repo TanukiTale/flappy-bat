@@ -1,0 +1,31 @@
+{
+  "coordinateSystem": "origin top-left, +x right, +y down",
+  "mode": "ready",
+  "score": 0,
+  "bestScore": 0,
+  "bat": {
+    "x": 148.8,
+    "y": 326.94,
+    "vy": 0,
+    "rotation": 0.07,
+    "hitbox": {
+      "x": 123.39000000000001,
+      "y": 309.456501061642,
+      "w": 50.82,
+      "h": 34.96
+    }
+  },
+  "obstacles": [],
+  "wind": {
+    "leafCount": 5,
+    "gustActive": true
+  },
+  "difficulty": {
+    "obstaclesSpawned": 0,
+    "currentGapSize": 184
+  },
+  "ui": {
+    "titleVisible": false,
+    "instructionsOpen": false
+  }
+}

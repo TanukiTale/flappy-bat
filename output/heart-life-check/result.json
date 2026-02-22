@@ -1,0 +1,129 @@
+{
+  "initial": {
+    "coordinateSystem": "origin top-left, +x right, +y down",
+    "mode": "playing",
+    "score": 10,
+    "bestScore": 0,
+    "bat": {
+      "x": 148.8,
+      "y": 256.05,
+      "vy": -114.34,
+      "rotation": -0.184,
+      "hitbox": {
+        "x": 123.39000000000001,
+        "y": 238.5673882,
+        "w": 50.82,
+        "h": 34.96
+      }
+    },
+    "obstacles": [],
+    "wind": {
+      "leafCount": 1,
+      "gustActive": true
+    },
+    "difficulty": {
+      "obstaclesSpawned": 0,
+      "currentGapSize": 184
+    },
+    "ui": {
+      "titleVisible": false,
+      "instructionsOpen": false,
+      "coinsVisible": false,
+      "coinCount": 0,
+      "heartVisible": true,
+      "heartCount": 1,
+      "heartsUsed": 0,
+      "collisionImmunityMs": 0
+    }
+  },
+  "firstAbsorb": {
+    "coordinateSystem": "origin top-left, +x right, +y down",
+    "mode": "playing",
+    "score": 10,
+    "bestScore": 0,
+    "bat": {
+      "x": 148.8,
+      "y": 547.05,
+      "vy": -340.26,
+      "rotation": -0.549,
+      "hitbox": {
+        "x": 123.39000000000001,
+        "y": 529.567842462,
+        "w": 50.82,
+        "h": 34.96
+      }
+    },
+    "obstacles": [
+      {
+        "x": 489.1,
+        "width": 80,
+        "topHeight": 228.97,
+        "bottomY": 412.97,
+        "scored": false
+      }
+    ],
+    "wind": {
+      "leafCount": 7,
+      "gustActive": false
+    },
+    "difficulty": {
+      "obstaclesSpawned": 1,
+      "currentGapSize": 184
+    },
+    "ui": {
+      "titleVisible": false,
+      "instructionsOpen": false,
+      "coinsVisible": false,
+      "coinCount": 0,
+      "heartVisible": false,
+      "heartCount": 0,
+      "heartsUsed": 1,
+      "collisionImmunityMs": 883.3
+    }
+  },
+  "finalState": {
+    "coordinateSystem": "origin top-left, +x right, +y down",
+    "mode": "gameover",
+    "score": 10,
+    "bestScore": 10,
+    "bat": {
+      "x": 148.8,
+      "y": 686,
+      "vy": 680,
+      "rotation": 1.097,
+      "hitbox": {
+        "x": 123.39000000000001,
+        "y": 668.52,
+        "w": 50.82,
+        "h": 34.96
+      }
+    },
+    "obstacles": [
+      {
+        "x": 331.83,
+        "width": 80,
+        "topHeight": 228.97,
+        "bottomY": 412.97,
+        "scored": false
+      }
+    ],
+    "wind": {
+      "leafCount": 6,
+      "gustActive": false
+    },
+    "difficulty": {
+      "obstaclesSpawned": 1,
+      "currentGapSize": 184
+    },
+    "ui": {
+      "titleVisible": false,
+      "instructionsOpen": false,
+      "coinsVisible": false,
+      "coinCount": 0,
+      "heartVisible": false,
+      "heartCount": 0,
+      "heartsUsed": 1,
+      "collisionImmunityMs": 0
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "milestones": [
+    {
+      "step": 21,
+      "mode": "playing",
+      "heartsUsed": 1,
+      "heartCount": 1,
+      "collisionImmunityMs": 883.3
+    },
+    {
+      "step": 46,
+      "mode": "playing",
+      "heartsUsed": 2,
+      "heartCount": 0,
+      "collisionImmunityMs": 900
+    }
+  ],
+  "finalState": {
+    "coordinateSystem": "origin top-left, +x right, +y down",
+    "mode": "gameover",
+    "score": 20,
+    "bestScore": 20,
+    "bat": {
+      "x": 148.8,
+      "y": 561,
+      "vy": 0,
+      "rotation": 0,
+      "hitbox": {
+        "x": 123.39000000000001,
+        "y": 543.52,
+        "w": 50.82,
+        "h": 34.96
+      }
+    },
+    "obstacles": [
+      {
+        "x": 170.15,
+        "width": 80,
+        "topHeight": 175.93,
+        "bottomY": 359.93,
+        "scored": false
+      },
+      {
+        "x": 428.29,
+        "width": 80,
+        "topHeight": 201.1,
+        "bottomY": 385.1,
+        "scored": false
+      }
+    ],
+    "wind": {
+      "leafCount": 15,
+      "gustActive": false
+    },
+    "difficulty": {
+      "obstaclesSpawned": 2,
+      "currentGapSize": 184
+    },
+    "ui": {
+      "titleVisible": false,
+      "instructionsOpen": false,
+      "coinsVisible": false,
+      "coinCount": 0,
+      "heartVisible": false,
+      "heartCount": 0,
+      "heartsUsed": 2,
+      "collisionImmunityMs": 0
+    }
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Flappy Bat is a cozy autumn evening flier game." />
+    <meta name="theme-color" content="#1f3247" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Flappy Bat</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section id="game-frame" class="game-frame" aria-label="Flappy Bat game area">
+        <canvas id="game-canvas" width="480" height="640" aria-label="Flappy Bat canvas"></canvas>
+
+        <div id="title-screen" class="title-screen" aria-label="Title screen">
+          <div class="title-scene" aria-hidden="true">
+            <img
+              id="title-image"
+              class="title-image"
+              src="assets/backgrounds/title_screen.png"
+              alt="Flappy Bat Autumn Skies title artwork"
+            />
+            <canvas id="title-fx-canvas" class="title-fx-canvas" aria-hidden="true"></canvas>
+            <div class="title-vignette"></div>
+          </div>
+
+          <nav class="title-overlay" aria-label="Main menu">
+            <a id="start-game-link" class="title-link" href="#">Start Game</a>
+            <a id="instructions-link" class="title-link" href="#">Instructions</a>
+          </nav>
+        </div>
+
+        <div id="instructions-modal" class="instructions-modal hidden" role="dialog" aria-modal="true" aria-labelledby="instructions-heading">
+          <article class="instructions-scroll">
+            <button id="instructions-close" class="instructions-close" type="button" aria-label="Close instructions">X</button>
+            <h2 id="instructions-heading">Flight Notes</h2>
+            <p>Guide your bat through the autumn night by slipping through each gap.</p>
+            <ul>
+              <li>Press <strong>Space</strong>, click, or tap to flap upward.</li>
+              <li>Avoid hanging spiders, steeples, and the ground.</li>
+              <li>Each obstacle pair you pass adds <strong>+1</strong> score.</li>
+              <li>After a crash, press <strong>R</strong> or tap Restart.</li>
+            </ul>
+            <p class="instructions-tip">Press <strong>Esc</strong> or tap <strong>X</strong> to close this scroll.</p>
+          </article>
+        </div>
+
+        <div id="ui-overlay" class="ui-overlay">
+          <div id="top-bar" class="top-bar">
+            <span class="top-label">Score</span>
+            <span id="score-value" class="top-score">0</span>
+          </div>
+
+          <div id="center-panel" class="center-panel">
+            <h1 id="state-title" class="title">Flappy Bat</h1>
+            <p id="state-message" class="message">Tap, click, or press Space to start</p>
+            <p id="result-score" class="muted"></p>
+            <p id="best-score" class="muted">Best: 0</p>
+            <button id="restart-button" class="btn hidden" type="button">Restart Run</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script type="module" src="src/game.js"></script>
+  </body>
+</html>

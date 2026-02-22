@@ -1,0 +1,174 @@
+{
+  "normalState": {
+    "coordinateSystem": "origin top-left, +x right, +y down",
+    "mode": "playing",
+    "score": 0,
+    "bestScore": 0,
+    "bat": {
+      "x": 148.8,
+      "y": 254.13,
+      "vy": -81.64,
+      "rotation": -0.132,
+      "hitbox": {
+        "x": 123.39000000000001,
+        "y": 236.65393719999997,
+        "w": 50.82,
+        "h": 34.96
+      }
+    },
+    "obstacles": [],
+    "wind": {
+      "leafCount": 0,
+      "gustActive": false
+    },
+    "difficulty": {
+      "obstaclesSpawned": 0,
+      "currentGapSize": 184
+    },
+    "ui": {
+      "titleVisible": false,
+      "instructionsOpen": false,
+      "coinsVisible": false,
+      "coinCount": 0,
+      "heartVisible": false,
+      "heartCount": 0,
+      "heartsUsed": 0,
+      "collisionImmunityMs": 0,
+      "powerModeActive": false
+    }
+  },
+  "powerState": {
+    "coordinateSystem": "origin top-left, +x right, +y down",
+    "mode": "playing",
+    "score": 10,
+    "bestScore": 0,
+    "bat": {
+      "x": 148.8,
+      "y": 299.43,
+      "vy": 379.09,
+      "rotation": 0.611,
+      "hitbox": {
+        "x": 123.39000000000001,
+        "y": 281.94641920000004,
+        "w": 50.82,
+        "h": 34.96
+      }
+    },
+    "obstacles": [],
+    "wind": {
+      "leafCount": 3,
+      "gustActive": true
+    },
+    "difficulty": {
+      "obstaclesSpawned": 0,
+      "currentGapSize": 184
+    },
+    "ui": {
+      "titleVisible": false,
+      "instructionsOpen": false,
+      "coinsVisible": false,
+      "coinCount": 0,
+      "heartVisible": true,
+      "heartCount": 1,
+      "heartsUsed": 0,
+      "collisionImmunityMs": 0,
+      "powerModeActive": true
+    }
+  },
+  "depletedState": {
+    "coordinateSystem": "origin top-left, +x right, +y down",
+    "mode": "playing",
+    "score": 10,
+    "bestScore": 0,
+    "bat": {
+      "x": 148.8,
+      "y": 547.05,
+      "vy": -340.26,
+      "rotation": -0.549,
+      "hitbox": {
+        "x": 123.39000000000001,
+        "y": 529.567842462,
+        "w": 50.82,
+        "h": 34.96
+      }
+    },
+    "obstacles": [
+      {
+        "x": 487.62,
+        "width": 80,
+        "topHeight": 277.71,
+        "bottomY": 461.71,
+        "scored": false
+      }
+    ],
+    "wind": {
+      "leafCount": 9,
+      "gustActive": false
+    },
+    "difficulty": {
+      "obstaclesSpawned": 1,
+      "currentGapSize": 184
+    },
+    "ui": {
+      "titleVisible": false,
+      "instructionsOpen": false,
+      "coinsVisible": false,
+      "coinCount": 0,
+      "heartVisible": false,
+      "heartCount": 0,
+      "heartsUsed": 1,
+      "collisionImmunityMs": 883.3,
+      "powerModeActive": false
+    }
+  },
+  "audio": [
+    {
+      "label": "normal",
+      "gameplay": {
+        "src": "http://127.0.0.1:8000/assets/sfx/gameplay_loop.mp3",
+        "paused": false,
+        "loop": true,
+        "currentTime": 0.034,
+        "volume": 0.26
+      },
+      "powerMode": null,
+      "title": null
+    },
+    {
+      "label": "power",
+      "gameplay": {
+        "src": "http://127.0.0.1:8000/assets/sfx/gameplay_loop.mp3",
+        "paused": true,
+        "loop": true,
+        "currentTime": 0,
+        "volume": 0.26
+      },
+      "powerMode": {
+        "src": "http://127.0.0.1:8000/assets/sfx/power_mode_loop.mp3",
+        "paused": false,
+        "loop": true,
+        "currentTime": 0.134,
+        "volume": 0.26
+      },
+      "title": null
+    },
+    {
+      "label": "depleted",
+      "gameplay": {
+        "src": "http://127.0.0.1:8000/assets/sfx/gameplay_loop.mp3",
+        "paused": false,
+        "loop": true,
+        "currentTime": 0,
+        "volume": 0.26
+      },
+      "powerMode": {
+        "src": "http://127.0.0.1:8000/assets/sfx/power_mode_loop.mp3",
+        "paused": true,
+        "loop": true,
+        "currentTime": 0,
+        "volume": 0.26
+      },
+      "title": null
+    }
+  ]
+}
